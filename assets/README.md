@@ -18,3 +18,5 @@
 [插图和图片](images/)还包括窗台书桌场景、显微镜插图和四张录像预览图。三维模型、气体流动、游动路线与模拟光学效果用于课堂演示。不同样本的画面比例、颜色和速度不用于定量比较。
 
 Three.js 的许可单列在 [THREE-LICENSE.txt](../vendor/THREE-LICENSE.txt)。上述各项许可适用于对应素材。
+
+如需重新转码，安装带 libx264 的 FFmpeg，在项目根目录运行 `sh tools/encode.sh`。新片段保存在 encoded 目录，不覆盖原有文件。
