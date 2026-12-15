@@ -47,6 +47,7 @@ let j=powerIndex,mag=[4,10,40][j],na=[.1,.25,.65][j],ap=read('iris')/100,light=r
 let z=read('coarse')+read('fine'),delta=z-plates[plate][8]-[0,1.5,3][j]
 let tolerance=[14,4,1][j]*.78/ap
 let focused=Math.abs(delta)<=tolerance
+lens.classList.toggle('inFocus',focused&&light>.15&&!bench.classList.contains('fullFrame'))
 let defocus=Math.max(0,Math.abs(delta)/tolerance-1)
 let brightness=light===0?0:Math.pow(light/.78,.7)*Math.pow(ap/.78,.56)*[1,.94,.81][j]
 let diameter=lens.clientWidth,zoom=1.08*mag/4,aspect=(film.videoWidth||720)/(film.videoHeight||480),u=Math.max(1,aspect),v=Math.max(1,1/aspect)
@@ -62,7 +63,7 @@ $('coarse').disabled=j===2
 controls.forEach((id,k)=>$(id+'Val').textContent=read(id)+(k<2?' μm':'%'))
 $('xy').textContent=' · X '+(px*4.86).toFixed(2)+' Y '+(py*4.86).toFixed(2)+' mm'
 $('focusHint').textContent=(!light?'灯光已关闭':j===2&&Math.abs(delta+read('fine'))>25?'退回低倍调整粗调手轮':(j===2?'粗调锁定 · ':'')+(focused?'已合焦':(Math.abs(delta)>25?'粗调':'细调')+(delta>0?'向左':'向右')))
-if(!bench.classList.contains('fullFrame')&&changedSlide&&focused&&light>.15&&!done[2]){done[2]=true;try{localStorage.microBook=JSON.stringify(done)}catch{}sound(.18,true)}
+if(nearEye===1&&!bench.classList.contains('fullFrame')&&changedSlide&&focused&&light>.15&&!done[2]){done[2]=true;try{localStorage.microBook=JSON.stringify(done)}catch{}sound(.18,true)}
 $('task').textContent=(done[2]?'✓ 已完成':'观察任务')+' · 切换样本并调清物像'
 wheels[0].rotation.z=read('coarse')/46;wheels[1].rotation.z=read('fine')/3
 stage.position.y=z*.00047;slide.position.x=.57+px*.55;slide.position.z=py*.55
@@ -249,7 +250,7 @@ const ts=performance.now()
 function fly(now){
 let f=clamp((now-ts)/(enter?1480:1080))
 nearEye=enter?smooth(f):1-smooth(f)
-if(f===1){travelling=false;panel.classList.remove('flying');panel.classList.toggle('viewing',enter)}
+if(f===1){travelling=false;panel.classList.remove('flying');panel.classList.toggle('viewing',enter);syncMicro()}
 renderScope()
 if(f<1)requestAnimationFrame(fly)}
 requestAnimationFrame(fly)}

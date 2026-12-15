@@ -16,7 +16,7 @@ if(bookPhoto.naturalWidth)p.drawImage(bookPhoto,120,0,480,480,0,0,1536,1536)
 p.save();p.translate(768,768);p.rotate(-.48);p.beginPath();p.moveTo(-755,0);p.bezierCurveTo(-350,-795,450,-600,755,0);p.bezierCurveTo(280,670,-475,685,-755,0);p.clip();let gr=p.createLinearGradient(0,-480,0,490);gr.addColorStop(0,variant?'#e69031':'#98b548');gr.addColorStop(1,variant?'#9a3223':'#16614b');p.fillStyle=gr;p.fillRect(-770,-600,1540,1200)
 function vein(x,y,a,h,w,n){p.beginPath();p.moveTo(x,y);p.lineTo(x+h*Math.cos(a),y+h*Math.sin(a));p.lineWidth=w;p.strokeStyle='#fff39aaf';p.stroke();if(n)for(let k=1;k<9;k++)vein(x+h*k/9*Math.cos(a),y+h*k/9*Math.sin(a),a+(k%2?1:-1)*.69,h*.26,w*.35,n-1)}
 for(let i=-720;i<700;i+=87)for(let d of [-1,1])vein(i,0,d*(1-i/2050),570,5,3);vein(-770,0,0,1540,17,0);p.restore()
-}paper.needsUpdate=true}
+}if(labId<2)drawSample(p,labId,variant);paper.needsUpdate=true}
 specimen();brush.drawImage(spec,600,600,336,336,0,0,640,640);glass.needsUpdate=true
 const card=part(rig,new T.PlaneGeometry(5.8,5.8),new T.MeshBasicMaterial({map:paper}),0,0,-.1)
 function ring(g,z,handle,view){
