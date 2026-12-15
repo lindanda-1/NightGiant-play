@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#204c43">
+<link rel="icon" href="data:,">
+<title>拾光书桌 · 五年级上册</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M2 4.5Q7 3 12 6q5-3 10-1.5V20q-5-1.8-10 1-5-2.8-10-1Z M12 6v15"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h.6M3 12h.6M3 19h.6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.2"/><path d="m16 16 6 6M7 10h6m-3-3v6"/></symbol>
+  <symbol id="shelf" viewBox="0 0 24 24"><path d="M5 18V5q0-2 2-2h12v14H7a2 2 0 0 0 0 4h12M9 3v14m9 0v4"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="m2.5 21.5 3-10.5 10.4-9 6 6-9 10.4ZM16 5l3 3M3 21l5-5m-2.5-5 7.4 7.4"/></symbol>
+  <symbol id="ruler" viewBox="0 0 24 24"><path d="M3 21V3l18 18ZM8 16v-3l3 3Zm-5-5h2m-2 5h2"/></symbol>
+</svg>
+<div id="room"></div>
+<header>
+  <div id="brand" class="panel">
+    <svg class="mark" viewBox="0 0 40 40"><path d="M3 17q10-1 17 5 7-6 17-5v16q-10-2-17 3-7-5-17-3Z M20 22v14M7 22q5 0 9 3m8 0q4-3 9-3"/><path class="sun" d="M13 14a7 7 0 0 1 14 0M20 2v2M8 7l2 2m22-2-2 2"/></svg>
+    <strong>拾光书桌</strong><span>五年级上册</span>
+  </div>
+  <button id="close" class="panel" hidden><svg><use href="#shelf"/></svg>合上课本</button>
+  <nav class="panel" aria-label="切换课本">
+    <button id="yw" aria-pressed="true"><svg><use href="#pen"/></svg>语文</button>
+    <button id="sx" aria-pressed="false"><svg><use href="#ruler"/></svg>数学</button>
+  </nav>
+</header>
+<main>
+  <section id="desk" aria-label="书桌">
+    <div id="cast"></div>
+    <button id="volume" aria-label="打开课本">
+      <span class="rear"></span><span class="paper"></span><span class="top"></span>
+      <span class="jacket"><img id="cover" alt="" draggable="false"></span>
+    </button>
+  </section>
+  <section id="spread" hidden aria-label="教材">
+    <button class="leaf" id="left"><img alt="" draggable="false"></button>
+    <button class="leaf" id="right"><img alt="" draggable="false"></button>
+    <canvas id="turn" hidden aria-hidden="true"></canvas>
+  </section>
+</main>
+<footer>
+  <button id="open"><svg><use href="#book"/></svg>翻开课本<svg><use href="#arrow"/></svg></button>
+  <div id="controls" class="panel" hidden>
+    <button id="contents" title="翻至原书目录"><svg><use href="#grid"/></svg>目录</button>
+    <i></i>
+    <button id="prev" class="step" aria-label="上一页" title="上一页"><svg><use href="#arrow"/></svg></button>
+    <form id="jump">
+      <label for="number" id="caption">书页</label>
+      <input id="number" type="text" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" autocomplete="off" aria-label="跳至电子书页序（封面为 1）" title="输入电子书页序，按回车跳转">
+      <span id="second"></span><span id="total"></span>
+    </form>
+    <button id="next" class="step" aria-label="下一页" title="下一页"><svg><use href="#arrow"/></svg></button>
+    <i></i>
+    <button id="zoom" aria-label="放大书页" title="放大书页"><svg><use href="#plus"/></svg><span>放大</span></button>
+  </div>
+</footer>
+<dialog id="detail" aria-label="原页放大">
+  <div id="viewport"><img id="full" alt="" draggable="false"></div>
+  <button id="exit" class="panel"><svg><use href="#cross"/></svg>返回</button>
+</dialog>
+<div id="status" role="status" class="sr"></div>
+<div id="notice" role="alert" hidden></div>
+<!-- PAGES -->
+<script>/* READER */</script>
+</body>
+</html>
